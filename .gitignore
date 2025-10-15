@@ -1,0 +1,26 @@
+# Dependency folders
+/vendor/
+/node_modules/
+
+# Environment & config
+.env
+config.php
+/service/
+
+# Database file (optional, kalau gak mau diupload)
+# *.sql
+
+# System & temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.cache
+*.tmp
+*.bak
+
+# IDE/editor folders
+.vscode/
+.idea/
+
+# OS files
+desktop.ini
