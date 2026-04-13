@@ -32,15 +32,15 @@ if (isset($_POST['login'])) {
 
       $valid = false;
 
-      // 1️⃣ Cek apakah password menggunakan bcrypt (password_hash)
+      // Cek apakah password menggunakan bcrypt (password_hash)
       if (password_verify($password, $stored_password)) {
         $valid = true;
       } 
-      // 2️⃣ Cek apakah password menggunakan SHA256 (lama)
+      // Cek apakah password menggunakan SHA256 (lama)
       elseif (hash('sha256', $password) === $stored_password) {
         $valid = true;
 
-        // 3️⃣ Jika benar tapi masih pakai SHA256, upgrade ke password_hash
+        // Jika benar tapi masih pakai SHA256, upgrade ke password_hash
         $newHash = password_hash($password, PASSWORD_DEFAULT);
         $update = $db->prepare("UPDATE register SET password = ? WHERE username = ?");
         $update->bind_param("ss", $newHash, $username);
@@ -48,7 +48,7 @@ if (isset($_POST['login'])) {
         $update->close();
       }
 
-      // 4️⃣ Jika password valid
+      // Jika password valid
       if ($valid) {
         $_SESSION["username"] = $data["username"];
         $_SESSION["is_login"] = true;
@@ -117,7 +117,7 @@ if (isset($_POST['login'])) {
           </a>
         </p>
         <p class="mt-10 text-center text-sm text-gray-500">
-          Belum punya akun?
+         Belum punya akun?
           <a href="register.php" class="font-semibold text-indigo-600 hover:text-indigo-500">Klik di sini</a>
         </p>
       </div>

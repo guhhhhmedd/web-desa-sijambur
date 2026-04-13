@@ -6,7 +6,7 @@ include __DIR__ . '/../service/koneksi.php';
 $result = mysqli_query($db, "SELECT * FROM gallery WHERE status=1 ORDER BY uploaded_at DESC");
 
 // Base URL project (ubah sesuai folder projectmu)
-$base_url = '/projectMPTI';
+$base_url = '/mpti';
 
 
 function limit_words($text, $limit = 10)

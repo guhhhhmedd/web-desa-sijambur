@@ -1,13 +1,30 @@
 <?php
-include "service/koneksi.php";
+include "service/koneksi.php"; // Pastikan path koneksi benar
 
-$result = $db->query("SELECT file_path FROM slideshow");
+// Ambil data dari database
+$query = mysqli_query($db, "SELECT file_path FROM slideshow");
 $images = [];
-while ($row = $result->fetch_assoc()) {
-    $images[] = "aset/upload/" . $row['file_path']; // tambahkan path lengkap
+
+while ($row = mysqli_fetch_assoc($query)) {
+    // Sesuaikan path-nya. 
+    // Di admin Anda simpan di "../aset/upload/", 
+    // maka dari index/dashboard biasanya jalurnya adalah "aset/upload/"
+    $images[] = "aset/upload/" . $row['file_path'];
 }
 
-$search = isset($_GET['q']) ? $_GET['q'] : '';
+// Jika database kosong, beri gambar default agar tidak error
+if (empty($images)) {
+    $images = ['aset/default.jpg'];
+}
+
+$query_slide = mysqli_query($db, "SELECT file_path FROM slideshow");
+$images = [];
+while ($row = mysqli_fetch_assoc($query_slide)) {
+    $images[] = "aset/upload/" . $row['file_path'];
+}
+
+// Tambahkan ini: Query untuk Gallery
+$query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
 ?>
 
 <!DOCTYPE html>
@@ -110,7 +127,7 @@ $search = isset($_GET['q']) ? $_GET['q'] : '';
                 </p>
 
                 <div class="mt-3 animate-fade-up" style="animation-delay: 0.4s;">
-                    <a href="/projectmpti/page/readmore.php" class="text-indigo-600 hover:text-indigo-800 underline">
+                    <a href="/mpti/page/readmore.php" class="text-indigo-600 hover:text-indigo-800 underline">
                         Baca selengkapnya →
                     </a>
                 </div>

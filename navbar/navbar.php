@@ -40,7 +40,7 @@
 
       <!-- Logo -->
       <div class="text-2xl font-bold">
-        <a href="<?= $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] ?>/projectmpti/dashboard.php">SMKN 13
+        <a href="<?= $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] ?>/mpti/dashboard.php">SMKN 13
           Medan</a>
       </div>
 
@@ -52,14 +52,13 @@
       <!-- Menu Utama -->
       <ul id="menu"
         class="hidden md:flex md:space-x-6 md:items-center absolute md:static top-full right-4 md:right-auto bg-sky-700 md:bg-transparent w-56 md:w-auto rounded-lg md:rounded-none mt-2 md:mt-0 z-40">
-        <li><a href="/projectmpti/dashboard.php"
+        <li><a href="/mpti/dashboard.php"
             class="block py-2 px-4 hover:bg-blue-800 rounded-md md:hover:bg-transparent">Home</a></li>
-        <li><a href="/projectmpti/login.php"
+        <li><a href="/mpti/login.php"
             class="block py-2 px-4 hover:bg-blue-800 rounded-md md:hover:bg-transparent">Login</a>
         </li>
 
 
-        <!-- dropdown profil sekolah -->
         <!-- Dropdown Profil Sekolah -->
         <li class="relative group">
           <button id="profil-btn"
@@ -73,7 +72,7 @@
             $profilData = mysqli_query($db, "SELECT * FROM profil_data ORDER BY id DESC");
             while ($row = mysqli_fetch_assoc($profilData)): ?>
               <li>
-                <a href="/projectmpti/page/ProfilUrl.php?slug=<?= $row['slug'] ?>"
+                <a href="/mpti/page/ProfilUrl.php?slug=<?= $row['slug'] ?>"
                   class="block px-4 py-2 hover:bg-blue-700">
                   <?= htmlspecialchars($row['nama_profil']) ?>
                 </a>
@@ -97,7 +96,7 @@
             $jurusanList = mysqli_query($db, "SELECT * FROM jurusan_data ORDER BY nama_jurusan ASC");
             while ($row = mysqli_fetch_assoc($jurusanList)): ?>
               <li>
-                <a href="/projectmpti/page/JurusanUrl.php?id=<?= $row['id'] ?>" class="block px-4 py-2 hover:bg-blue-700">
+                <a href="/mpti/page/JurusanUrl.php?id=<?= $row['id'] ?>" class="block px-4 py-2 hover:bg-blue-700">
                   <?= htmlspecialchars($row['nama_jurusan']) ?>
                 </a>
               </li>
@@ -105,7 +104,7 @@
           </ul>
         </li>
 
-        <li><a href="/projectmpti/navbar/contact.php" class="block py-2 px-4 hover:bg-sky-900 rounded-md md:hover:bg-transparent">Kontak</a></li>
+        <li><a href="/mpti/navbar/contact.php" class="block py-2 px-4 hover:bg-sky-900 rounded-md md:hover:bg-transparent">Kontak</a></li>
       </ul>
     </div>
   </nav>

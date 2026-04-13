@@ -1,52 +1,5 @@
 <?php
-include "service/koneksi.php";
-session_start();
 
-$is_success = false;
-$register_message = "";
-
-if (isset($_POST["register"])) {
-    // Ambil dan filter input
-    $email = trim($_POST["email"]);
-    $username = trim($_POST["username"]);
-    $alamat = trim($_POST["alamat"]);
-    $password = $_POST["password"];
-    $role = "user"; // default role
-
-    // Validasi dasar
-    if (empty($email) || empty($username) || empty($alamat) || empty($password)) {
-        $register_message = "Semua kolom wajib diisi!";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $register_message = "Format email tidak valid!";
-    } else {
-        // Hash password lebih aman pakai password_hash
-        $hash_password = password_hash($password, PASSWORD_DEFAULT);
-
-        // Cek apakah email atau username sudah ada
-        $stmt = $db->prepare("SELECT * FROM register WHERE email = ? OR username = ?");
-        $stmt->bind_param("ss", $email, $username);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        if ($result->num_rows > 0) {
-            $register_message = "Email atau username sudah digunakan.";
-        } else {
-            // Simpan user baru
-            $stmt = $db->prepare("INSERT INTO register (email, username, alamat, password, role) VALUES (?, ?, ?, ?, ?)");
-            $stmt->bind_param("sssss", $email, $username, $alamat, $hash_password, $role);
-
-            if ($stmt->execute()) {
-                $register_message = "Pendaftaran berhasil! Silakan login.";
-                $is_success = true;
-            } else {
-                $register_message = "Terjadi kesalahan saat menyimpan data.";
-            }
-        }
-
-        $stmt->close();
-    }
-    $db->close();
-}
 ?>
 
 <!DOCTYPE html>

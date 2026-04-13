@@ -1,19 +1,5 @@
 <?php
-session_start();
-include "../service/koneksi.php";
 
-// Cek login
-if (!isset($_SESSION["is_login"])) {
-  header("Location: login.php");
-  exit;
-}
-
-// Proses logout
-if (isset($_GET['logout'])) {
-  session_destroy();
-  header("Location: ../dashboard.php");
-  exit;
-}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -26,7 +12,7 @@ if (isset($_GET['logout'])) {
   <style>
     html,
     body {
-      overflow: ;
+      overflow:0 ;
       height: 100%;
     }
   </style>
@@ -36,7 +22,7 @@ if (isset($_GET['logout'])) {
 <body class="bg-gray-100 font-sans py-12 overflow-x-hidden">
 
 
-  <!-- Tombol Hamburger (muncul di HP) -->
+  <!-- Tombol Hamburger (muncul jika di ukuran HP) -->
   <button onclick="toggleSidebar()"
     class="fixed top-4 left-4 z-50 bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-md md:hidden transition">
     ☰

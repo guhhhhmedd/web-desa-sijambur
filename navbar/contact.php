@@ -20,7 +20,7 @@
 
   <!-- Form Section -->
   <section class="flex-1 flex justify-center">
-    <form action="/projectmpti/page/pesan.php" method="POST" class="w-full max-w-2xl px-6 space-y-6">
+    <form action="/mpti/page/pesan.php" method="POST" class="w-full max-w-2xl px-6 space-y-6">
 
       <div>
         <label class="block text-gray-200 mb-2 font-medium">Nama Anda</label>
@@ -62,24 +62,3 @@
 
 </html>
 
-<!-- <div>
-    <h4 class="font-semibold mb-4 text-lg">Kirim Pesan</h4>
-    <form action="/projectmpti/page/pesan.php" method="POST" class="space-y-3">
-      <input type="text" name="nama" placeholder="Nama Anda"
-        class="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-        required>
-
-      <input type="email" name="email" placeholder="Email Anda"
-        class="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-        required>
-
-      <textarea name="pesan" rows="4" placeholder="Tulis pesan anda..."
-        class="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-        required></textarea>
-
-      <button type="submit"
-        class="w-full bg-blue-600 hover:bg-blue-700 transition text-white font-semibold py-2 rounded">
-        Kirim Pesan
-      </button>
-    </form>
-  </div> -->

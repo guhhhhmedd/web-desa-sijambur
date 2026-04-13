@@ -54,7 +54,7 @@
           <!-- Form Kirim Pesan -->
           <div>
             <h4 class="font-semibold mb-4 text-lg">Kirim Pesan</h4>
-            <form action="/projectmpti/page/pesan.php" method="POST" class="space-y-3">
+            <form action="/mpti/page/pesan.php" method="POST" class="space-y-3">
               <input type="text" name="nama" placeholder="Nama Anda"
                 class="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 required>
