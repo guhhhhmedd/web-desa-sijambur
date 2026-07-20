@@ -1,6 +1,7 @@
 <?php
 
 include '../service/koneksi.php';
+/** @var mysqli $db */
 
 if (isset($_POST['upload_slideshow'])) {
   $file = $_FILES['image'];

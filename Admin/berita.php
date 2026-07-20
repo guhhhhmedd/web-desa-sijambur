@@ -1,5 +1,7 @@
 <?php
-include "../service/koneksi.php";
+// include "../service/koneksi.php";
+include '../service/koneksi.php';
+/** @var mysqli $db */
 
 if (isset($_POST['upload_gallery'])) {
     $title = $_POST['title'];

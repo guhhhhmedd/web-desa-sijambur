@@ -18,7 +18,7 @@
         <div class="max-w-6xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div>
                 <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
-                    SAMBUTAN KEPALA SEKOLAH
+                    SAMBUTAN KEPALA DESA
                 </h2>
 
                 <id="sambutan-text"
@@ -60,7 +60,7 @@
 
             </div>
             <div class="flex justify-center py-20">
-                <img src="../aset/aset5.jpeg" alt="Kepala Sekolah"
+                <img src="../aset/contoh.png" alt="Kepala Sekolah"
                     class="rounded-lg shadow-lg w-[480px] h-auto object-contain">
             </div>
         </div>

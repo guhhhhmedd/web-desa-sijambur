@@ -1,5 +1,7 @@
 <?php
-include "../service/koneksi.php"; // sesuaikan path-nya dengan struktur folder kamu
+// include "../service/koneksi.php"; 
+include '../service/koneksi.php';
+/** @var mysqli $db */
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nama = mysqli_real_escape_string($db, $_POST['nama']);

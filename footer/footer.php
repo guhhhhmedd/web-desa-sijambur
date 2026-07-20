@@ -15,7 +15,7 @@
     <div class="max-w-6xl mx-auto px-4">
 
       <h1 class="text-lg font-semibold mb-6 text-center py-10">
-        SELAMAT DATANG DI WEBSITE SMK NEGERI 13 MEDAN
+        SELAMAT DATANG DI WEBSITE SMK DESA SIJAMBUR
       </h1>
 
       <div class="flex flex-col md:flex-row justify-between gap-10">
@@ -24,12 +24,12 @@
         <div class="flex flex-col md:flex-row items-start gap-6">
           <div class="flex items-center">
             <h1 class="text-3xl md:text-5xl font-bold text-white drop-shadow-xl px-2 py-2 rounded-lg">
-              <a href="dashboard.php">SMK NEGERI 13 MEDAN</a>
+              <a href="dashboard.php">Desa Sijambur</a>
             </h1>
           </div>
 
           <div>
-            <p class="mb-3 font-medium">Temukan kami di media sosial</p>
+            <p class="mb-3 font-medium">Temukan lebih banyak tentang Desa Sijambur di media sosial</p>
             <div class="flex flex-wrap gap-3 text-2xl">
               <a href="#" class="border border-gray-300 p-3 rounded-full hover:bg-gray-100 hover:text-black transition">
                 <i class="ph ph-instagram-logo"></i>
@@ -41,7 +41,7 @@
                 <i class="ph ph-twitter-logo"></i>
               </a>
               <a href="#" class="border border-gray-300 p-3 rounded-full hover:bg-gray-100 hover:text-black transition">
-                <i class="ph ph-linkedin-logo"></i>
+                <i class="ph ph-tiktok-logo"></i>
               </a>
             </div>
           </div>
@@ -78,10 +78,13 @@
           <div>
             <h4 class="font-semibold mb-4 text-lg">Lokasi Kami</h4>
             <div class="rounded-lg overflow-hidden shadow-md">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.3548720227536!2d98.67661260841862!3d3.732600796225635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3036cd7259196483%3A0xa883075510620f98!2sSchool%20SMK%20Negeri%2013%20Medan!5e0!3m2!1sen!2sid!4v1759768932240!5m2!1sen!2sid"
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29435.548854843248!2d98.76289932886681!3d2.625091201521019!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3031c306534ad7bd%3A0x58819eefa87a68eb!2sSijambur%2C%20Kec.%20Ronggur%20Nihuta%2C%20Kabupaten%20Samosir%2C%20Sumatera%20Utara!5e1!3m2!1sid!2sid!4v1784002149770!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <!-- <iframe
+                src="
+                
+                https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.3548720227536!2d98.67661260841862!3d3.732600796225635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3036cd7259196483%3A0xa883075510620f98!2sSchool%20SMK%20Negeri%2013%20Medan!5e0!3m2!1sen!2sid!4v1759768932240!5m2!1sen!2sid"
                 width="300" height="250" style="border:0;" allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                referrerpolicy="no-referrer-when-downgrade"></iframe> -->
             </div>
           </div>
 

@@ -1,17 +1,14 @@
 <?php
-// Path koneksi relatif ke folder ini
 include __DIR__ . '/../service/koneksi.php';
 
-// Ambil semua gambar yang aktif
-$result = mysqli_query($db, "SELECT * FROM gallery WHERE status=1 ORDER BY uploaded_at DESC");
+$result = mysqli_query($db, "SELECT * FROM gallery ORDER BY created_at DESC");
 
-// Base URL project (ubah sesuai folder projectmu)
-$base_url = '/mpti';
+$base_url = '/websitedesasijambur';
 
 
 function limit_words($text, $limit = 10)
 {
-    $words = explode(' ', strip_tags($text)); // hapus tag HTML dan pecah jadi array kata
+    $words = explode(' ', strip_tags($text)); 
     if (count($words) > $limit) {
         $words = array_slice($words, 0, $limit);
         return implode(' ', $words) . '...';
@@ -22,7 +19,7 @@ function limit_words($text, $limit = 10)
 ?>
 
 <section class="container mx-auto px-4 py-10">
-    <h1 class="text-3xl font-bold mb-8 text-center">Galeri Sekolah</h1>
+    <h1 class="text-3xl font-bold mb-8 text-center">Galeri Desa</h1>
 
     <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
         <?php while ($row = mysqli_fetch_assoc($result)): ?>

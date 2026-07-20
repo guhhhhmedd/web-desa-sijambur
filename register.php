@@ -1,5 +1,52 @@
 <?php
 
+session_start();
+include "service/koneksi.php";
+
+$register_message = "";
+$is_success = false;
+
+if (isset($_POST['register'])) {
+    $email = trim($_POST['email']);
+    $username = trim($_POST['username']);
+    $alamat = trim($_POST['alamat']);
+    $password = trim($_POST['password']);
+
+    if (empty($email) || empty($username) || empty($alamat) || empty($password)) {
+        $register_message = "Semua field wajib diisi.";
+    } elseif (strlen($password) < 6) {
+        $register_message = "Password minimal 6 karakter.";
+    } else {
+        $check_stmt = $db->prepare("SELECT ID FROM register WHERE email = ? OR username = ?");
+        $check_stmt->bind_param("ss", $email, $username);
+        $check_stmt->execute();
+        $check_stmt->store_result();
+
+        if ($check_stmt->num_rows > 0) {
+            $register_message = "Email atau username sudah terdaftar.";
+        } else {
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            $role = "user";
+
+            $insert_stmt = $db->prepare("INSERT INTO register (email, username, alamat, password, role) VALUES (?, ?, ?, ?, ?)");
+            $insert_stmt->bind_param("sssss", $email, $username, $alamat, $hashed_password, $role);
+
+            if ($insert_stmt->execute()) {
+                $register_message = "Pendaftaran berhasil. Silakan login.";
+                $is_success = true;
+            } else {
+                $register_message = "Pendaftaran gagal. Silakan coba lagi.";
+            }
+
+            $insert_stmt->close();
+        }
+
+        $check_stmt->close();
+    }
+}
+
+
+
 ?>
 
 <!DOCTYPE html>

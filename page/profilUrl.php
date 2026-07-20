@@ -1,5 +1,6 @@
 <?php
-include "../service/koneksi.php";
+include '../service/koneksi.php';
+/** @var mysqli $db */
 
 if (isset($_GET['slug'])) {
     $slug = mysqli_real_escape_string($db, $_GET['slug']);

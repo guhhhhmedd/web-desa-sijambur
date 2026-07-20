@@ -1,14 +1,9 @@
 <?php
-include "service/koneksi.php"; // Pastikan path koneksi benar
+include "service/koneksi.php"; 
 
-// Ambil data dari database
-$query = mysqli_query($db, "SELECT file_path FROM slideshow");
+$query_slide = mysqli_query($db, "SELECT file_path FROM slideshow");
 $images = [];
-
-while ($row = mysqli_fetch_assoc($query)) {
-    // Sesuaikan path-nya. 
-    // Di admin Anda simpan di "../aset/upload/", 
-    // maka dari index/dashboard biasanya jalurnya adalah "aset/upload/"
+while ($row = mysqli_fetch_assoc($query_slide)) {
     $images[] = "aset/upload/" . $row['file_path'];
 }
 
@@ -17,13 +12,6 @@ if (empty($images)) {
     $images = ['aset/default.jpg'];
 }
 
-$query_slide = mysqli_query($db, "SELECT file_path FROM slideshow");
-$images = [];
-while ($row = mysqli_fetch_assoc($query_slide)) {
-    $images[] = "aset/upload/" . $row['file_path'];
-}
-
-// Tambahkan ini: Query untuk Gallery
 $query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
 ?>
 
@@ -33,14 +21,13 @@ $query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard SMK Negeri 13 Medan</title>
+    <title>Dashboard Desa Sijambur</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         #slide-image {
             transition: opacity 0.5s ease-in-out;
         }
 
-        /* === ANIMASI MASUK === */
         @keyframes fadeUp {
             0% {
                 opacity: 0;
@@ -68,10 +55,10 @@ $query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
 
     <div class="text-center py-5 -mt-9">
         <h1 class="text-3xl font-bold text-gray-800 mb-4 animate-fade-up" style="animation-delay: 0.1s;">
-            Selamat Datang di SMKN 13 Medan
+            Selamat Datang di Website Desa Sijambur
         </h1>
         <p class="text-gray-600 max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.2s;">
-            Website resmi untuk informasi, jurusan, dan kegiatan sekolah.
+            Website resmi untuk Informasi, dan kegiatan Pengurus Desa.
         </p>
     </div>
 
@@ -84,7 +71,7 @@ $query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
         <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-4 px-4">
             <h1 class="text-3xl md:text-5xl font-bold text-white drop-shadow-xl px-4 py-2 rounded-lg animate-fade-up"
                 style="animation-delay: 0.2s;">
-                SMK NEGERI 13 MEDAN
+                Cari Tau Tentang Desa Sijambur
             </h1>
 
             <!-- Search bar dengan animasi -->
@@ -112,7 +99,7 @@ $query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
             <div>
                 <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 animate-fade-up"
                     style="animation-delay: 0.2s;">
-                    SAMBUTAN KEPALA SEKOLAH
+                    SAMBUTAN KEPALA DESA SIJAMBUR
                 </h2>
 
                 <p id="sambutan-text"
@@ -127,19 +114,31 @@ $query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
                 </p>
 
                 <div class="mt-3 animate-fade-up" style="animation-delay: 0.4s;">
-                    <a href="/mpti/page/readmore.php" class="text-indigo-600 hover:text-indigo-800 underline">
+                    <a href="/websitedesasijambur/page/readmore.php" class="text-indigo-600 hover:text-indigo-800 underline">
                         Baca selengkapnya →
                     </a>
                 </div>
             </div>
 
-            <!-- Foto Kepala Sekolah -->
+            <!-- Foto Kepala Desa -->
             <div class="flex justify-center animate-fade-up" style="animation-delay: 0.5s;">
-                <img src="aset/aset5.jpeg" alt="Kepala Sekolah"
+                <img src="aset/contoh.png" alt="Kepala Desa"
                     class="rounded-lg shadow-lg w-[370px] h-auto object-contain">
             </div>
         </div>
     </section>
+
+    <?php include "page/peta.php"; ?>
+
+    <?php include "page/sotk.php"; ?>
+
+    <?php include "page/statistik.php"; ?>
+
+    <?php include "page/berita.php"; ?>
+
+    <?php include "page/potensi.php"; ?>
+
+    <?php include "page/wisata.php"; ?>
 
     <?php include "page/galleri.php"; ?>
 

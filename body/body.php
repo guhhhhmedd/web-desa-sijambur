@@ -40,19 +40,19 @@
         <nav class="space-y-2">
           <button data-page="beranda"
             class="w-full text-left flex items-center gap-3 hover:bg-blue-800 px-4 py-2 rounded-lg transition">
-            🏠 <span>Beranda</span>
+            <span>Beranda</span>
           </button>
           <button data-page="guru"
             class="w-full text-left flex items-center gap-3 hover:bg-blue-800 px-4 py-2 rounded-lg transition">
-            👨‍🏫 <span>Data Guru</span>
+            <span>Data Guru</span>
           </button>
           <button data-page="pengumuman"
             class="w-full text-left flex items-center gap-3 hover:bg-blue-800 px-4 py-2 rounded-lg transition">
-            📢 <span>Pengumuman</span>
+            <span>Pengumuman</span>
           </button>
           <button data-page="kontak"
             class="w-full text-left flex items-center gap-3 hover:bg-blue-800 px-4 py-2 rounded-lg transition">
-            ☎ <span>Kontak</span>
+            <span>Kontak</span>
           </button>
           <a href="?logout=1" class="flex items-center gap-3 hover:bg-red-700 px-4 py-2 rounded-lg transition">
             ➜ <span>Logout</span>
@@ -84,7 +84,7 @@
         class="bg-gradient-to-br from-gray-300 via-gray-800 to-gray-700 text-white p-10 h-screen overflow-y-auto">
         
         <h1 class="text-2xl font-semibold text-white mb-6">Beranda</h1>
-        <p class="text-gray-200">Selamat datang di Dashboard Siswa 👋</p>
+        <p class="text-gray-200">Selamat datang di Dashboard Siswa</p>
         </>
     </main>
   </div>
@@ -115,8 +115,8 @@
       `,
       kontak: `
         <h1 class="text-2xl font-semibold text-white mb-6">Kontak</h1>
-        <p class="text-gray-200 mb-2">📍 Alamat: Jl. Pendidikan No. 13, Medan</p>
-        <p class="text-gray-200 mb-2">☎ Telepon: (061) 1234567</p>
+        <p class="text-gray-200 mb-2"> Alamat: Jl. Pendidikan No. 13, Medan</p>
+        <p class="text-gray-200 mb-2"> Telepon: (061) 1234567</p>
         <p class="text-gray-200">✉ Email: info@smkn13medan.sch.id</p>
       `
     };
