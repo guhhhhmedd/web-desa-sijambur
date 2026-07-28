@@ -11,7 +11,7 @@ while ($row = mysqli_fetch_assoc($query_lokasi)) {
     ];
 }
 
-$peta_center = !empty($titik_lokasi) ? $titik_lokasi[0] : ['lat' => 2.5089, 'lng' => 98.6832];
+$peta_center = !empty($titik_lokasi) ? $titik_lokasi[0] : ['lat' => 2.623681, 'lng' => 98.787039];
 $peta_zoom = 15;
 ?>
 
@@ -22,7 +22,7 @@ $peta_zoom = 15;
     <div class="max-w-6xl mx-auto px-6 lg:px-8">
         <div class="text-center mb-10 animate-fade-up" style="animation-delay: 0.1s;">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Peta Desa Sijambur</h2>
-            <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Lokasi kantor desa dan titik-titik penting lainnya di wilayah Desa Sijambur.</p>
+            <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Lokasi desa dan titik-titik penting lainnya di wilayah Desa Sijambur.</p>
         </div>
 
         <div id="peta-desa" class="w-full h-[420px] rounded-lg shadow-lg overflow-hidden animate-fade-up" style="animation-delay: 0.2s;"></div>

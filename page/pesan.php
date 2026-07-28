@@ -13,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (mysqli_query($db, $query)) {
         echo "<script>
-                alert('Pesan kamu berhasil dikirim! 😊');
+                alert('Pesan kamu berhasil dikirim! ');
                 window.location.href='../dashboard.php';
               </script>";
     } else {

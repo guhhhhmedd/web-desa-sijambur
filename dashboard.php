@@ -67,27 +67,6 @@ $query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
         <img id="slide-image" src="<?= !empty($images) ? $images[0] : 'aset/default.jpg' ?>"
             class="w-full h-full object-cover rounded-lg">
         <div class="absolute inset-0 bg-black/40"></div>
-
-        <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-4 px-4">
-            <h1 class="text-3xl md:text-5xl font-bold text-white drop-shadow-xl px-4 py-2 rounded-lg animate-fade-up"
-                style="animation-delay: 0.2s;">
-                Cari Tau Tentang Desa Sijambur
-            </h1>
-
-            <!-- Search bar dengan animasi -->
-            <form id="searchForm" class="flex w-full max-w-md animate-fade-up" style="animation-delay: 0.4s;"
-                onsubmit="event.preventDefault(); searchText();">
-                <input type="text" id="searchInput" placeholder="Cari di halaman ini..." class="flex-1 px-4 py-2 rounded-l-lg bg-white text-black border border-gray-300 
-         focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300">
-                <button type="submit"
-                    class="bg-black text-white px-6 py-2 rounded-r-lg hover:bg-gray-800 cursor-pointer">
-                    Cari
-                </button>
-            </form>
-
-
-
-        </div>
     </div>
 
     <?php include "navbar/info.php"; ?>

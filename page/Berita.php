@@ -25,7 +25,8 @@ if (!$query_berita) {
                 <a href="/websitedesasijambur/page/berita-detail.php?id=<?= $b['id'] ?>"
                     class="block bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow animate-fade-up"
                     style="animation-delay: <?= 0.2 + $i * 0.1 ?>s;">
-                    <img src="aset/gallery/<?= htmlspecialchars($b['filename']) ?>" alt="<?= htmlspecialchars($b['title']) ?>"
+                    <img src="/websitedesasijambur/aset/gallery/<?= htmlspecialchars($b['filename']) ?>"
+                        alt="<?= htmlspecialchars($b['title']) ?>"
                         class="w-full h-44 object-cover">
                     <div class="p-5">
                         <p class="text-xs text-gray-400 mb-2"><?= date('d F Y', strtotime($b['created_at'])) ?></p>

@@ -100,6 +100,68 @@ if (isset($_GET['edit_gallery'])) {
   $editGallery = mysqli_fetch_assoc($res);
 }
 
+/* BERITA */
+if (isset($_POST['upload_berita'])) {
+  $title = $_POST['title'];
+  $description = $_POST['description'];
+  $file = $_FILES['image'];
+  $filename = time() . '_' . $file['name'];
+  $target_dir = "../aset/gallery/";
+  $target = $target_dir . $filename;
+  if (!is_dir($target_dir)) mkdir($target_dir, 0777, true);
+  if (move_uploaded_file($file['tmp_name'], $target)) {
+    $stmt = $db->prepare("INSERT INTO berita (title, description, filename) VALUES (?, ?, ?)");
+    $stmt->bind_param("sss", $title, $description, $filename);
+    $stmt->execute();
+  }
+  header("Location: admin.php#berita");
+  exit;
+}
+
+if (isset($_GET['delete_berita'])) {
+  $id = intval($_GET['delete_berita']);
+  $row = mysqli_fetch_assoc(mysqli_query($db, "SELECT * FROM berita WHERE id=$id"));
+  $file_path = "../aset/gallery/" . $row['filename'];
+  if (file_exists($file_path)) unlink($file_path);
+  mysqli_query($db, "DELETE FROM berita WHERE id=$id");
+  header("Location: admin.php#berita");
+  exit;
+}
+
+if (isset($_POST['update_berita'])) {
+  $id = intval($_POST['id']);
+  $title = $_POST['title'];
+  $description = $_POST['description'];
+
+  $old = mysqli_fetch_assoc(mysqli_query($db, "SELECT * FROM berita WHERE id=$id"));
+  $filename = $old['filename'];
+
+  // kalau admin upload gambar baru, ganti file lama
+  if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+    $target_dir = "../aset/gallery/";
+    $new_filename = time() . '_' . $_FILES['image']['name'];
+    $target = $target_dir . $new_filename;
+    if (move_uploaded_file($_FILES['image']['tmp_name'], $target)) {
+      $old_path = $target_dir . $filename;
+      if (file_exists($old_path)) unlink($old_path);
+      $filename = $new_filename;
+    }
+  }
+
+  $stmt = $db->prepare("UPDATE berita SET title=?, description=?, filename=? WHERE id=?");
+  $stmt->bind_param("sssi", $title, $description, $filename, $id);
+  $stmt->execute();
+  header("Location: admin.php#berita");
+  exit;
+}
+
+$editBerita = null;
+if (isset($_GET['edit_berita'])) {
+  $id = intval($_GET['edit_berita']);
+  $res = mysqli_query($db, "SELECT * FROM berita WHERE id=$id");
+  $editBerita = mysqli_fetch_assoc($res);
+}
+
 /* UMKM DESA (dulu Jurusan)  */
 if (isset($_POST['upload_umkm'])) {
   $nama = $_POST['nama_usaha'];
@@ -451,12 +513,14 @@ if (!$statistik) {
 $query = mysqli_query($db, "SELECT * FROM pesan_user ORDER BY tanggal DESC");
 $slideshow = mysqli_query($db, "SELECT * FROM slideshow ORDER BY id DESC");
 $gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
+$berita = mysqli_query($db, "SELECT * FROM berita ORDER BY id DESC");
 $umkm = mysqli_query($db, "SELECT * FROM umkm_data ORDER BY id DESC");
 $result = mysqli_query($db, "SELECT * FROM pengumuman ORDER BY tanggal DESC");
 $wisata = mysqli_query($db, "SELECT * FROM wisata_desa ORDER BY id DESC");
 
 $jml_slide = mysqli_num_rows(mysqli_query($db, "SELECT id FROM slideshow"));
 $jml_gallery = mysqli_num_rows(mysqli_query($db, "SELECT id FROM gallery"));
+$jml_berita = mysqli_num_rows(mysqli_query($db, "SELECT id FROM berita"));
 $jml_pesan = mysqli_num_rows(mysqli_query($db, "SELECT id FROM pesan_user"));
 $jml_perangkat = mysqli_num_rows(mysqli_query($db, "SELECT id FROM perangkat_desa"));
 ?>
@@ -743,6 +807,13 @@ $jml_perangkat = mysqli_num_rows(mysqli_query($db, "SELECT id FROM perangkat_des
         </svg>
         Slideshow
       </a>
+      <a href="#berita" class="nav-link" onclick="setActive(this)">
+        <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
+          <rect x="1" y="2" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.3" />
+          <path d="M4 6h8M4 8.5h8M4 11h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        Berita
+      </a>
       <a href="#gallery" class="nav-link" onclick="setActive(this)">
         <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
           <rect x="1" y="1" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.3" />
@@ -750,7 +821,7 @@ $jml_perangkat = mysqli_num_rows(mysqli_query($db, "SELECT id FROM perangkat_des
           <rect x="1" y="8.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.3" />
           <rect x="8.5" y="8.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.3" />
         </svg>
-        Berita / Galeri
+        Galeri
       </a>
       <a href="#umkm" class="nav-link" onclick="setActive(this)">
         <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
@@ -838,13 +909,17 @@ $jml_perangkat = mysqli_num_rows(mysqli_query($db, "SELECT id FROM perangkat_des
     </div>
 
     <!-- Stat Cards -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
       <div class="stat-card">
         <p class="text-xs text-slate-400 mb-1">Slideshow</p>
         <p class="text-2xl font-semibold text-slate-800"><?= $jml_slide ?></p>
       </div>
       <div class="stat-card">
-        <p class="text-xs text-slate-400 mb-1">Berita / Galeri</p>
+        <p class="text-xs text-slate-400 mb-1">Berita</p>
+        <p class="text-2xl font-semibold text-slate-800"><?= $jml_berita ?></p>
+      </div>
+      <div class="stat-card">
+        <p class="text-xs text-slate-400 mb-1">Galeri</p>
         <p class="text-2xl font-semibold text-slate-800"><?= $jml_gallery ?></p>
       </div>
       <div class="stat-card">
@@ -892,17 +967,72 @@ $jml_perangkat = mysqli_num_rows(mysqli_query($db, "SELECT id FROM perangkat_des
       </form>
     </div>
 
-    <!-- GALLERY / BERITA  -->
+    <!-- BERITA  -->
+    <div class="section-card" id="berita">
+      <p class="section-title"><?= $editBerita ? 'Edit Berita' : 'Tambah Berita' ?></p>
+      <form method="POST" enctype="multipart/form-data">
+        <?php if ($editBerita): ?>
+          <input type="hidden" name="id" value="<?= $editBerita['id'] ?>">
+        <?php endif; ?>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="form-label">Judul berita</label>
+            <input type="text" name="title" class="form-input" placeholder="Judul berita" value="<?= htmlspecialchars($editBerita['title'] ?? '') ?>" required>
+          </div>
+          <div>
+            <label class="form-label">Deskripsi</label>
+            <input type="text" name="description" class="form-input" placeholder="Deskripsi singkat / isi berita" value="<?= htmlspecialchars($editBerita['description'] ?? '') ?>" required>
+          </div>
+        </div>
+        <label class="form-label">Gambar <?= $editBerita ? '(kosongkan jika tidak ingin mengganti gambar)' : '' ?></label>
+        <label class="upload-zone block mb-3">
+          <input type="file" name="image" <?= $editBerita ? '' : 'required' ?> class="hidden" onchange="showFileName(this,'berita-name')">
+          <div id="berita-name">
+            <svg class="mx-auto mb-1" width="22" height="22" fill="none" viewBox="0 0 24 24">
+              <path d="M12 16V8m0 0l-3 3m3-3l3 3" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="3" y="3" width="18" height="18" rx="4" stroke="#94a3b8" stroke-width="1.5" />
+            </svg>
+            <?= $editBerita ? 'Klik untuk ganti file (opsional)' : 'Klik untuk pilih file' ?>
+          </div>
+        </label>
+        <div class="flex gap-2">
+          <?php if ($editBerita): ?>
+            <button type="submit" name="update_berita" class="btn btn-warning">Simpan Perubahan</button>
+            <a href="admin.php#berita" class="btn btn-secondary">Batal</a>
+          <?php else: ?>
+            <button type="submit" name="upload_berita" class="btn btn-primary">Upload Berita</button>
+          <?php endif; ?>
+        </div>
+      </form>
+
+      <hr class="my-5 border-slate-100">
+      <p class="text-sm font-medium text-slate-600 mb-3">Daftar Berita</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <?php while ($row = mysqli_fetch_assoc($berita)): ?>
+          <div class="img-card" style="aspect-ratio:unset">
+            <img src="../aset/gallery/<?= htmlspecialchars($row['filename']) ?>" class="w-full h-36 object-cover" alt="">
+            <a href="?edit_berita=<?= $row['id'] ?>#berita" class="edit-btn">Edit</a>
+            <a href="?delete_berita=<?= $row['id'] ?>" class="del-btn" onclick="return confirm('Hapus berita ini?')">Hapus</a>
+            <div class="p-2">
+              <p class="text-xs font-semibold text-slate-700 truncate"><?= htmlspecialchars($row['title']) ?></p>
+              <p class="text-xs text-slate-400 truncate"><?= htmlspecialchars($row['description']) ?></p>
+            </div>
+          </div>
+        <?php endwhile; ?>
+      </div>
+    </div>
+
+    <!-- GALLERY  -->
     <div class="section-card" id="gallery">
-      <p class="section-title"><?= $editGallery ? 'Edit Berita / Galeri' : 'Tambah Berita / Galeri' ?></p>
+      <p class="section-title"><?= $editGallery ? 'Edit Galeri' : 'Tambah Galeri' ?></p>
       <form method="POST" enctype="multipart/form-data">
         <?php if ($editGallery): ?>
           <input type="hidden" name="id" value="<?= $editGallery['id'] ?>">
         <?php endif; ?>
         <div class="grid md:grid-cols-2 gap-4 mb-4">
           <div>
-            <label class="form-label">Judul berita</label>
-            <input type="text" name="title" class="form-input" placeholder="Judul berita atau gambar" value="<?= htmlspecialchars($editGallery['title'] ?? '') ?>">
+            <label class="form-label">Judul</label>
+            <input type="text" name="title" class="form-input" placeholder="Judul gambar" value="<?= htmlspecialchars($editGallery['title'] ?? '') ?>">
           </div>
           <div>
             <label class="form-label">Deskripsi</label>
@@ -925,13 +1055,13 @@ $jml_perangkat = mysqli_num_rows(mysqli_query($db, "SELECT id FROM perangkat_des
             <button type="submit" name="update_gallery" class="btn btn-warning">Simpan Perubahan</button>
             <a href="admin.php#gallery" class="btn btn-secondary">Batal</a>
           <?php else: ?>
-            <button type="submit" name="upload_gallery" class="btn btn-primary">Upload Berita</button>
+            <button type="submit" name="upload_gallery" class="btn btn-primary">Upload Gambar</button>
           <?php endif; ?>
         </div>
       </form>
 
       <hr class="my-5 border-slate-100">
-      <p class="text-sm font-medium text-slate-600 mb-3">Daftar Gambar Berita</p>
+      <p class="text-sm font-medium text-slate-600 mb-3">Daftar Gambar Galeri</p>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <?php while ($row = mysqli_fetch_assoc($gallery)): ?>
           <div class="img-card" style="aspect-ratio:unset">
