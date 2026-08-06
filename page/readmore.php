@@ -26,34 +26,31 @@
                     <p>
                         Assalamu'alaikum wr.wb.
                         <br>
-                        Puji syukur kepada Alloh SWT, Tuhan Yang Maha Esa yang telah memberikan rahmat dan anugerahNya
-                        sehingga website SMK Negeri 13 Medan ini dapat terbit. Salah satu tujuan dari website ini adalah
+                        Puji syukur kepada Tuhan Yang Maha Esa yang telah memberikan rahmat dan anugerahNya
+                        sehingga website Desa Sijambur ini dapat terbit. Salah satu tujuan dari website ini adalah
                         untuk menjawab akan setiap kebutuhan informasi dengan memanfaatkan sarana teknologi informasi
-                        yang ada. Kami sadar sepenuhnya dalam rangka memajukan pendidikan di era berkembangnya Teknologi
+                        yang ada. Kami sadar sepenuhnya dalam rangka memajukan sebuah desa di era berkembangnya Teknologi
                         Informasi yang begitu pesat, sangat diperlukan berbagai sarana prasarana yang kondusif,
-                        kebutuhan berbagai informasi siswa, guru, orangtua maupun masyarakat, sehingga kami berusaha
+                        kebutuhan berbagai informasi, dengan memanfaatkan kemajuan teknologi diharapkan masyarakat mendapatkan informasi, sehingga kami berusaha
                         mewujudkan hal tersebut semaksimal mungkin. Semoga dengan adanya website ini dapat membantu dan
-                        bermanfaat, terutama informasi yang berhubungan dengan pendidikan, ilmu pengetahuan dan
-                        informasi seputar SMK Negeri 13 Medan.
+                        bermanfaat, terutama informasi yang berhubungan dengan desa, dan informasi tentang wisata desa dapat
+                        diterima dan disampaikan dengan mudah untuk dijangkau dengan adanya website ini.
 
                         Besar harapan kami, sarana ini dapat memberi manfaat bagi semua pihak yang ada dilingkup
-                        pendidikan dan pemerhati pendidikan secara khusus bagi SMK Negeri 13 Medan.
+                        desa sijambur dan pemerintah desa secara khusus bagi kemajuan informasi desa.
 
                         Akhirnya kami mengharapkan masukan dari berbagai pihak untuk website ini agar kami terus belajar
                         dan meng-update diri, sehingga tampilan, isi dan mutu website akan terus berkembang dan lebih
-                        baik nantinya. Terima kasih atas kerjasamanya, maju terus untuk mencapai SMK Negeri 13 Medan
+                        baik nantinya. Terima kasih atas kerjasamanya, maju terus untuk mencapai Desa Sijambur
                         yang lebih baik lagi.
-                        <p>
-                            Wassalamu'alaikum wr.wb.
-                        </p>
 
-
+                        <br><br>
                         <p>
                             Hormat kami,
                         </p>
-
+                        <br><br>
                         <p>
-                            Kepala SMK Negeri 13 Medan
+                            Kepala Desa Sijambur
                         </p>
 
                     </p>

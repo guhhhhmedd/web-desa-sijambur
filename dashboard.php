@@ -1,5 +1,5 @@
 <?php
-include "service/koneksi.php"; 
+include "service/koneksi.php";
 
 $query_slide = mysqli_query($db, "SELECT file_path FROM slideshow");
 $images = [];
@@ -87,9 +87,10 @@ $query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
                     Assalamu’alaikum Warahmatullahi Wabarakatuh,
                     Salam sejahtera untuk kita semua, Shalom, Om Swastiastu, Namo Buddhaya, Salam Kebajikan.
                     <br><br>
-                    Puji syukur kita panjatkan ke hadirat Allah SWT, Tuhan Yang Maha Esa, atas limpahan rahmat, nikmat,
-                    serta karunia-Nya sehingga kita masih diberi kesempatan, kesehatan, dan kekuatan untuk terus
-                    berkarya, berinovasi, serta berkontribusi dalam dunia pendidikan...
+                    Puji syukur kepada Tuhan Yang Maha Esa yang telah memberikan rahmat dan anugerahNya
+                    sehingga website Desa Sijambur ini dapat terbit. Salah satu tujuan dari website ini adalah
+                    untuk menjawab akan setiap kebutuhan informasi dengan memanfaatkan sarana teknologi informasi
+                    yang ada.......
                 </p>
 
                 <div class="mt-3 animate-fade-up" style="animation-delay: 0.4s;">
@@ -173,8 +174,6 @@ $query_gallery = mysqli_query($db, "SELECT * FROM gallery ORDER BY id DESC");
                 mark.outerHTML = mark.innerText;
             });
         }
-
-
     </script>
 
 </body>
