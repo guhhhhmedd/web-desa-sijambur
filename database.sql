@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Jul 20, 2026 at 04:34 PM
+-- Generation Time: Aug 08, 2026 at 05:09 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -24,6 +24,29 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `berita`
+--
+
+CREATE TABLE `berita` (
+  `id` int(11) NOT NULL,
+  `title` varchar(200) NOT NULL,
+  `description` text DEFAULT NULL,
+  `filename` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `berita`
+--
+
+INSERT INTO `berita` (`id`, `title`, `description`, `filename`, `created_at`) VALUES
+(1, 'Gotong Royong Bersih Desa', 'Warga Desa Sijambur bersama-sama melaksanakan kegiatan gotong royong membersihkan lingkungan desa.', '1785211071_bersih.jpg', '2026-07-20 14:35:55'),
+(2, 'Musyawarah Rencana Pembangunan', 'Perangkat desa dan warga mengadakan musyawarah untuk membahas rencana pembangunan desa tahun ini.', '1785211001_Screenshot 2026-07-24 220108.png', '2026-07-20 14:35:55'),
+(3, 'Pelatihan UMKM Warga', 'Desa Sijambur mengadakan pelatihan kewirausahaan untuk mendukung pelaku UMKM lokal.', '1785210968_Screenshot 2026-07-24 215505.png', '2026-07-20 14:35:55');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `gallery`
 --
 
@@ -34,6 +57,13 @@ CREATE TABLE `gallery` (
   `description` text DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `gallery`
+--
+
+INSERT INTO `gallery` (`id`, `filename`, `title`, `description`, `created_at`) VALUES
+(1, '1785209390_belajar.jpg', 'kegiatan mengajar di desa sijambur', 'kegiatan belajar mengajar diadakan di desa sijambur dalam rangka mencerdaskan anak anak bangsa', '2026-07-28 03:29:50');
 
 -- --------------------------------------------------------
 
@@ -55,7 +85,7 @@ CREATE TABLE `lokasi_desa` (
 --
 
 INSERT INTO `lokasi_desa` (`id`, `nama`, `keterangan`, `latitude`, `longitude`, `created_at`) VALUES
-(1, 'Kantor Desa Sijambur', 'Pusat pemerintahan desa', 2.5089000, 98.6832000, '2026-07-14 06:17:52');
+(1, 'Kantor Desa Sijambur', 'Pusat pemerintahan desa', 2.6236810, 98.7870390, '2026-07-14 06:17:52');
 
 -- --------------------------------------------------------
 
@@ -98,9 +128,9 @@ CREATE TABLE `perangkat_desa` (
 --
 
 INSERT INTO `perangkat_desa` (`id`, `nama_perangkat`, `jabatan`, `foto`, `created_at`) VALUES
-(1, 'Budi Santoso', 'Kepala Desa', NULL, '2026-07-14 03:42:05'),
-(2, 'Siti Aminah', 'Sekretaris Desa', NULL, '2026-07-14 03:42:05'),
-(3, 'Ahmad Fauzi', 'Kaur Keuangan', NULL, '2026-07-14 03:42:05');
+(2, 'lamtua naibaho', 'Sekretaris Desa', NULL, '2026-07-14 03:42:05'),
+(3, 'Judiman Naibaho', 'Kepala Desa', NULL, '2026-07-14 03:42:05'),
+(4, 'Hotmaida Simbolon', 'Keuangan', NULL, '2026-07-28 05:04:52');
 
 -- --------------------------------------------------------
 
@@ -187,9 +217,8 @@ CREATE TABLE `slideshow` (
 --
 
 INSERT INTO `slideshow` (`id`, `file_path`, `created_at`) VALUES
-(1, '1784004220_sijambur1.jpg', '2026-07-14 04:43:40'),
-(2, '1784004238_sijambur2.jpg', '2026-07-14 04:43:58'),
-(3, '1784004254_sijambur3.jpg', '2026-07-14 04:44:14');
+(6, '1784599538_Sekolah.jpeg', '2026-07-21 02:05:38'),
+(7, '1785206066_sidihoni.jpg', '2026-07-28 02:34:26');
 
 -- --------------------------------------------------------
 
@@ -216,7 +245,7 @@ CREATE TABLE `statistik_penduduk` (
 --
 
 INSERT INTO `statistik_penduduk` (`id`, `jumlah_penduduk`, `jumlah_kk`, `laki_laki`, `perempuan`, `usia_0_14`, `usia_15_24`, `usia_25_54`, `usia_55_64`, `usia_65_plus`, `updated_at`) VALUES
-(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2026-07-14 06:17:52');
+(1, 290, 24, 90, 59, 10, 25, 12, 1, 1, '2026-07-28 02:57:13');
 
 -- --------------------------------------------------------
 
@@ -256,8 +285,21 @@ CREATE TABLE `wisata_desa` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Dumping data for table `wisata_desa`
+--
+
+INSERT INTO `wisata_desa` (`id`, `nama`, `lokasi`, `deskripsi`, `gambar`, `created_at`) VALUES
+(1, 'Sidihoni', 'Sidihoni', 'Desa Sijambur berada dekat dengan wisata geopark sidihoni atau dikenal sebagai danau di atas danau', '1785213104_tes.jpg', '2026-07-28 03:32:08');
+
+--
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `berita`
+--
+ALTER TABLE `berita`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `gallery`
@@ -333,10 +375,16 @@ ALTER TABLE `wisata_desa`
 --
 
 --
+-- AUTO_INCREMENT for table `berita`
+--
+ALTER TABLE `berita`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT for table `gallery`
 --
 ALTER TABLE `gallery`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `lokasi_desa`
@@ -354,7 +402,7 @@ ALTER TABLE `pengumuman`
 -- AUTO_INCREMENT for table `perangkat_desa`
 --
 ALTER TABLE `perangkat_desa`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `pesan_user`
@@ -378,7 +426,7 @@ ALTER TABLE `register`
 -- AUTO_INCREMENT for table `slideshow`
 --
 ALTER TABLE `slideshow`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `statistik_penduduk`
@@ -396,7 +444,7 @@ ALTER TABLE `umkm_data`
 -- AUTO_INCREMENT for table `wisata_desa`
 --
 ALTER TABLE `wisata_desa`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
